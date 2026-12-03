@@ -1,0 +1,432 @@
+2026-12-02 23:42:26,038 Application started
+2026-12-02 23:42:30,370 telegram: new request from customer
+2026-12-02 23:42:31,178 supervisor -> FINISH (Message is a generic greeting with no owner request, customer query, or pending order.)
+2026-12-02 23:42:41,548 telegram: new request from customer
+2026-12-02 23:42:42,038 supervisor -> sales (Customer is requesting the menu, a sales inquiry.)
+2026-12-02 23:42:43,755 sales: order=None
+2026-12-02 23:42:43,758 supervisor -> FINISH (customer answered)
+2026-12-02 23:42:52,156 telegram: new request from customer
+2026-12-02 23:42:52,954 supervisor -> sales (Customer is requesting a product (cpucake) and wants to place an order.)
+2026-12-02 23:42:54,408 sales: order=None
+2026-12-02 23:42:54,410 supervisor -> FINISH (customer answered)
+2026-12-02 23:43:04,477 telegram: new request from customer
+2026-12-02 23:43:05,083 supervisor -> sales (User wants to order a product (cpucake), so sales should handle.)
+2026-12-02 23:43:07,011 sales: order=None
+2026-12-02 23:43:07,012 supervisor -> FINISH (customer answered)
+2026-12-02 23:43:29,271 telegram: new request from customer
+2026-12-02 23:43:30,049 supervisor -> sales (User is a customer requesting to order cpucake)
+2026-12-02 23:43:31,756 sales: order=None
+2026-12-02 23:43:31,759 supervisor -> FINISH (customer answered)
+2026-12-02 23:43:43,577 telegram: new request from customer
+2026-12-02 23:43:44,299 supervisor -> sales (Customer is requesting a cake order, so route to sales.)
+2026-12-02 23:43:47,171 sales: order={'name': 'harsha', 'email': 'kharshaveidts66@gmail.com', 'item': 'cupcake', 'qty': 2, 'date': 'this friday evening', 'eggless': True, 'total': 160}
+2026-12-02 23:43:47,974 supervisor -> operations (An order exists (has_order true) and hasn't been processed yet; sales already handled.)
+2026-12-02 23:43:57,596 owner_approval: approved=True
+2026-12-02 23:43:58,446 sheets: row added for harsha
+2026-12-02 23:44:05,251 gmail: sent 'Invoice: harsha · Rs 160'
+2026-12-02 23:44:05,251 operations: saved and invoiced Rs 160
+2026-12-02 23:44:05,252 supervisor -> FINISH (order handled)
+2026-12-02 23:44:08,019 No error handlers are registered, logging exception.
+Traceback (most recent call last):
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\ext\_application.py", line 1315, in process_update
+    await coroutine
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\ext\_handlers\basehandler.py", line 159, in handle_update
+    return await self.callback(update, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khars\OneDrive\Documents\ai_class\bot.py", line 72, in on_button
+    await query.edit_message_text("Already handled.")
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\_callbackquery.py", line 269, in edit_message_text
+    return await self._get_message().edit_text(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<11 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\_message.py", line 4473, in edit_text
+    return await self.get_bot().edit_message_text(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<15 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\ext\_extbot.py", line 1763, in edit_message_text
+    return await super().edit_message_text(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<15 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 4465, in edit_message_text
+    return await self._send_message(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<11 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\ext\_extbot.py", line 638, in _send_message
+    result = await super()._send_message(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<23 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 828, in _send_message
+    result = await self._post(
+             ^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 712, in _post
+    return await self._do_post(
+           ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\ext\_extbot.py", line 378, in _do_post
+    return await super()._do_post(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 741, in _do_post
+    result = await request.post(
+             ^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\request\_baserequest.py", line 198, in post
+    result = await self._request_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\request\_baserequest.py", line 375, in _request_wrapper
+    raise exception
+telegram.error.BadRequest: Message is not modified: specified new message content and reply markup are exactly the same as a current content and reply markup of the message
+2026-12-02 23:44:08,887 No error handlers are registered, logging exception.
+Traceback (most recent call last):
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\ext\_application.py", line 1315, in process_update
+    await coroutine
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\ext\_handlers\basehandler.py", line 159, in handle_update
+    return await self.callback(update, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khars\OneDrive\Documents\ai_class\bot.py", line 72, in on_button
+    await query.edit_message_text("Already handled.")
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\_callbackquery.py", line 269, in edit_message_text
+    return await self._get_message().edit_text(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<11 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\_message.py", line 4473, in edit_text
+    return await self.get_bot().edit_message_text(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<15 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\ext\_extbot.py", line 1763, in edit_message_text
+    return await super().edit_message_text(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<15 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 4465, in edit_message_text
+    return await self._send_message(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<11 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\ext\_extbot.py", line 638, in _send_message
+    result = await super()._send_message(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<23 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 828, in _send_message
+    result = await self._post(
+             ^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 712, in _post
+    return await self._do_post(
+           ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\ext\_extbot.py", line 378, in _do_post
+    return await super()._do_post(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 741, in _do_post
+    result = await request.post(
+             ^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\request\_baserequest.py", line 198, in post
+    result = await self._request_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\request\_baserequest.py", line 375, in _request_wrapper
+    raise exception
+telegram.error.BadRequest: Message is not modified: specified new message content and reply markup are exactly the same as a current content and reply markup of the message
+2026-12-02 23:44:09,662 No error handlers are registered, logging exception.
+Traceback (most recent call last):
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\ext\_application.py", line 1315, in process_update
+    await coroutine
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\ext\_handlers\basehandler.py", line 159, in handle_update
+    return await self.callback(update, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khars\OneDrive\Documents\ai_class\bot.py", line 72, in on_button
+    await query.edit_message_text("Already handled.")
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\_callbackquery.py", line 269, in edit_message_text
+    return await self._get_message().edit_text(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<11 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\_message.py", line 4473, in edit_text
+    return await self.get_bot().edit_message_text(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<15 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\ext\_extbot.py", line 1763, in edit_message_text
+    return await super().edit_message_text(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<15 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 4465, in edit_message_text
+    return await self._send_message(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<11 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\ext\_extbot.py", line 638, in _send_message
+    result = await super()._send_message(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<23 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 828, in _send_message
+    result = await self._post(
+             ^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 712, in _post
+    return await self._do_post(
+           ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\ext\_extbot.py", line 378, in _do_post
+    return await super()._do_post(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 741, in _do_post
+    result = await request.post(
+             ^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\request\_baserequest.py", line 198, in post
+    result = await self._request_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\request\_baserequest.py", line 375, in _request_wrapper
+    raise exception
+telegram.error.BadRequest: Message is not modified: specified new message content and reply markup are exactly the same as a current content and reply markup of the message
+2026-12-02 23:44:10,639 No error handlers are registered, logging exception.
+Traceback (most recent call last):
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\ext\_application.py", line 1315, in process_update
+    await coroutine
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\ext\_handlers\basehandler.py", line 159, in handle_update
+    return await self.callback(update, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khars\OneDrive\Documents\ai_class\bot.py", line 72, in on_button
+    await query.edit_message_text("Already handled.")
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\_callbackquery.py", line 269, in edit_message_text
+    return await self._get_message().edit_text(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<11 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\_message.py", line 4473, in edit_text
+    return await self.get_bot().edit_message_text(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<15 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\ext\_extbot.py", line 1763, in edit_message_text
+    return await super().edit_message_text(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<15 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 4465, in edit_message_text
+    return await self._send_message(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<11 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\ext\_extbot.py", line 638, in _send_message
+    result = await super()._send_message(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<23 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 828, in _send_message
+    result = await self._post(
+             ^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 712, in _post
+    return await self._do_post(
+           ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\ext\_extbot.py", line 378, in _do_post
+    return await super()._do_post(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 741, in _do_post
+    result = await request.post(
+             ^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\request\_baserequest.py", line 198, in post
+    result = await self._request_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\request\_baserequest.py", line 375, in _request_wrapper
+    raise exception
+telegram.error.BadRequest: Message is not modified: specified new message content and reply markup are exactly the same as a current content and reply markup of the message
+2026-12-02 23:44:11,447 No error handlers are registered, logging exception.
+Traceback (most recent call last):
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\ext\_application.py", line 1315, in process_update
+    await coroutine
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\ext\_handlers\basehandler.py", line 159, in handle_update
+    return await self.callback(update, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khars\OneDrive\Documents\ai_class\bot.py", line 72, in on_button
+    await query.edit_message_text("Already handled.")
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\_callbackquery.py", line 269, in edit_message_text
+    return await self._get_message().edit_text(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<11 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\_message.py", line 4473, in edit_text
+    return await self.get_bot().edit_message_text(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<15 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\ext\_extbot.py", line 1763, in edit_message_text
+    return await super().edit_message_text(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<15 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 4465, in edit_message_text
+    return await self._send_message(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<11 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\ext\_extbot.py", line 638, in _send_message
+    result = await super()._send_message(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<23 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 828, in _send_message
+    result = await self._post(
+             ^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 712, in _post
+    return await self._do_post(
+           ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\ext\_extbot.py", line 378, in _do_post
+    return await super()._do_post(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 741, in _do_post
+    result = await request.post(
+             ^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\request\_baserequest.py", line 198, in post
+    result = await self._request_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\khars\AppData\Roaming\Python\Python313\site-packages\telegram\request\_baserequest.py", line 375, in _request_wrapper
+    raise exception
+telegram.error.BadRequest: Message is not modified: specified new message content and reply markup are exactly the same as a current content and reply markup of the message
+2026-12-02 23:44:36,149 telegram: new request from customer
+2026-12-02 23:44:36,640 supervisor -> sales (Customer asks a question about their name)
+2026-12-02 23:44:37,795 sales: order=None
+2026-12-02 23:44:37,796 supervisor -> FINISH (customer answered)
+2026-12-02 23:44:45,086 telegram: new request from customer
+2026-12-02 23:44:45,847 supervisor -> FINISH (Message does not match any worker criteria (no owner request, no customer query, no pending order).)
+2026-12-02 23:46:16,193 telegram: new request from customer
+2026-12-02 23:46:16,845 supervisor -> FINISH (Message does not match any specific worker criteria (no owner request, no customer query, no pending order).)
+2026-12-02 23:46:30,884 telegram: new request from customer
+2026-12-02 23:46:31,732 supervisor -> sales (Customer is asking for a different response text, indicating a sales-related request.)
+2026-12-02 23:46:33,425 sales: order=None
+2026-12-02 23:46:33,426 supervisor -> FINISH (customer answered)
+2026-12-02 23:46:37,212 telegram: new request from customer
+2026-12-02 23:46:37,844 supervisor -> FINISH (Message does not match any actionable request (no owner post, no customer query, no pending order).)
+2026-12-02 23:47:04,503 telegram: new request from owner
+2026-12-02 23:47:05,009 supervisor -> marketing (Owner request for a post/offer, requires marketing.)
+2026-12-02 23:47:05,894 marketing: draft post written
+2026-12-02 23:47:05,895 supervisor -> FINISH (post drafted)
+2026-12-02 23:47:15,271 telegram: new request from owner
+2026-12-02 23:47:15,924 supervisor -> marketing (Owner is requesting a post/offers text, which is handled by marketing.)
+2026-12-02 23:47:16,993 marketing: draft post written
+2026-12-02 23:47:16,995 supervisor -> FINISH (post drafted)
+2026-12-02 23:47:34,800 telegram: new request from owner
+2026-12-02 23:47:35,538 supervisor -> marketing (Owner request for a post/promotion text)
+2026-12-02 23:47:36,470 marketing: draft post written
+2026-12-02 23:47:36,475 supervisor -> FINISH (post drafted)
+2026-12-02 23:47:55,343 telegram: new request from owner
+2026-12-02 23:47:56,077 supervisor -> marketing (Owner request for a post/promotion text; marketing handles Owner messages.)
+2026-12-02 23:47:56,963 marketing: draft post written
+2026-12-02 23:47:56,964 supervisor -> FINISH (post drafted)
+2026-12-02 23:48:16,100 telegram: new request from customer
+2026-12-02 23:48:16,811 supervisor -> FINISH (No owner post request, no customer query, and no pending order to process.)
+2026-12-02 23:48:27,198 telegram: new request from customer
+2026-12-02 23:48:28,156 supervisor -> marketing (User asks for offers, which is a request for promotional text)
+2026-12-02 23:48:28,751 marketing: draft post written
+2026-12-02 23:48:28,753 supervisor -> FINISH (post drafted)
+2026-12-02 23:48:46,545 telegram: new request from customer
+2026-12-02 23:48:47,284 supervisor -> sales (User asks a general question, typical customer inquiry.)
+2026-12-02 23:48:48,758 sales: order=None
+2026-12-02 23:48:48,760 supervisor -> FINISH (customer answered)
+2026-12-02 23:48:59,736 telegram: new request from customer
+2026-12-02 23:49:00,465 supervisor -> FINISH (No actionable request: message does not contain owner post request, customer query, or pending order.)
+2026-12-02 23:49:36,076 Application is stopping. This might take a moment.
+2026-12-02 23:49:36,076 Application.stop() complete
